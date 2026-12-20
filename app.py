@@ -35,10 +35,10 @@ with st.sidebar:
 - **Ambang keputusan:** {det.threshold:.3f}
 - **Data uji:** 999/1.000 benar (akurasi 0,999), gema 0,5 s 0,957
 
-**Batasan**
-- Dilatih hanya dengan suara AI dari Microsoft Edge TTS.
-- Belum diuji untuk voice cloning dan mesin TTS lain.
-- Suara manusia dari 10 pembicara.
+**Cakupan Model**
+- **Bahasa:** Bahasa Indonesia
+- **Sumber suara AI:** Microsoft Edge TTS
+- **Sumber suara manusia:** 10 pembicara
 """
     )
 
