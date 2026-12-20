@@ -8,3 +8,4 @@ soundfile
 joblib
 imageio-ffmpeg
 streamlit
+silero-vad-lite==0.4.0

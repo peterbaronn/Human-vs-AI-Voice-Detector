@@ -30,3 +30,6 @@ streamlit run app.py
 ## Batasan
 - Suara AI hanya dari Microsoft Edge TTS; belum diuji untuk voice cloning atau mesin TTS lain.
 - Suara manusia dari 10 pembicara.
+
+## Pemeriksaan ucapan
+Pilih satu sumber audio, dengarkan pratinjau, lalu klik **Analisis suara**. **Ulangi** menghapus input dan hasil sesi tersebut. Sebelum klasifikasi, speech_gate.py memeriksa minimal 0,5 detik audio dan menjalankan Silero VAD Lite pada 16 kHz. Diperlukan 10 frame ucapan (320 ms), termasuk 5 frame berurutan. Jika tidak ada cukup ucapan, aplikasi tidak menampilkan skor AI. Bobot klasifikasi dan ambang asli dipertahankan.

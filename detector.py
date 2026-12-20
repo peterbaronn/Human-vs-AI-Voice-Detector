@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import tempfile
 
+from speech_gate import check_speech
 import joblib
 import librosa
 import numpy as np
@@ -117,16 +118,7 @@ class Detector:
 
     # ---------------- membaca file ----------------
     def load_any(self, path):
-        """Baca format apa pun lewat ffmpeg, lalu resample dengan librosa (sama seperti notebook)."""
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-            wav = tmp.name
-        try:
-            subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-i", path, "-vn", "-c:a", "pcm_f32le", wav],
-                           check=True, capture_output=True, timeout=300)
-            y, _ = librosa.load(wav, sr=self.sr, mono=True)
-        finally:
-            os.remove(wav)
-        return y.astype(np.float32)
+        return decode_audio(path, self.sr)
 
     # ---------------- model ----------------
     def windows(self, y):
@@ -149,6 +141,10 @@ class Detector:
         return E.astype(np.float16).astype(np.float32).mean(1)   # embedding latih disimpan float16
 
     def predict_wave(self, y, seed=0):
+        check_speech(y, self.sr)
+        return self.classify_speech(y, seed)
+
+    def classify_speech(self, y, seed):
         y_proc, added = self.preprocess(y, seed)
         segs, starts = self.windows(y_proc)
         probs = self.clf.predict_proba(self.embed(segs))[:, 1]
@@ -165,8 +161,20 @@ class Detector:
 
     def predict_file(self, path):
         y = self.load_any(path)
-        if len(y) < 0.5 * self.sr:
-            raise ValueError("Audio terlalu pendek. Minimal 0,5 detik, idealnya 3 detik atau lebih.")
         with open(path, "rb") as f:                   # seed dari isi file -> hasil selalu sama
             seed = int(hashlib.md5(f.read()).hexdigest()[:8], 16)
         return self.predict_wave(y, seed)
+
+
+def decode_audio(path, sr):
+    """Baca format apa pun lewat ffmpeg, lalu resample dengan librosa (sama seperti notebook)."""
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        wav = tmp.name
+    try:
+        subprocess.run([FFMPEG, "-loglevel", "error", "-y", "-i", path, "-vn", "-c:a", "pcm_f32le", wav],
+                       check=True, capture_output=True, timeout=300)
+        y, _ = librosa.load(wav, sr=sr, mono=True)
+    finally:
+        os.remove(wav)
+    return y.astype(np.float32)
+
