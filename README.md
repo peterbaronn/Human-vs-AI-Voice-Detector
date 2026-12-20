@@ -32,4 +32,4 @@ streamlit run app.py
 - Suara manusia dari 10 pembicara.
 
 ## Pemeriksaan ucapan
-Pilih satu sumber audio, dengarkan pratinjau, lalu klik **Analisis suara**. **Ulangi** menghapus input dan hasil sesi tersebut. Sebelum klasifikasi, speech_gate.py memeriksa minimal 0,5 detik audio dan menjalankan Silero VAD Lite pada 16 kHz. Diperlukan 10 frame ucapan (320 ms), termasuk 5 frame berurutan. Jika tidak ada cukup ucapan, aplikasi tidak menampilkan skor AI. Bobot klasifikasi dan ambang asli dipertahankan.
+Pilih **Mulai rekam** lalu **Analisis suara** untuk menghentikan mikrofon sekaligus mengirim audio. **Pratinjau** menghentikan rekaman tanpa mengirim. Batas 60 detik menghentikan mikrofon tanpa pengiriman otomatis. **Ulangi** menghapus input dan hasil sesi tersebut. Sebelum klasifikasi, speech_gate.py memeriksa minimal 0,5 detik audio dan menjalankan Silero VAD Lite pada 16 kHz. Diperlukan 10 frame ucapan (320 ms), termasuk 5 frame berurutan. Jika tidak ada cukup ucapan, aplikasi tidak menampilkan skor AI. Bobot klasifikasi dan ambang asli dipertahankan.
