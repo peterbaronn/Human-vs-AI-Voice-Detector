@@ -43,8 +43,8 @@ def _has_speech(y, vad):
 def check_speech(y, sr):
     if sr != 16000 or y.ndim != 1 or not np.isfinite(y).all():
         raise ValueError("Format audio tidak valid.")
-    if len(y) < sr // 2:
-        raise NoSpeech("**Rekaman terlalu pendek**\n\nCoba rekam satu kalimat selama 3–10 detik.")
+    if len(y) < 3 * sr:
+        raise NoSpeech("**Audio terlalu pendek**\n\nRekam ulang atau unggah audio berdurasi minimal 3 detik.")
     peak = float(np.max(np.abs(y)))
     if len(y) >= FRAME * MIN_ACTIVE and peak > 1e-4:
         from silero_vad_lite import SileroVAD
