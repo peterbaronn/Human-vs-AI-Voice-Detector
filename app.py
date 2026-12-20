@@ -63,7 +63,7 @@ recorder = st.components.v2.component("voice_capture_v3", html="""
 <canvas height="120" width="1100" aria-hidden="true"></canvas>
 <audio controls hidden></audio>
 <div class="actions"><button id="start">Mulai rekam</button><button id="pause" hidden>Pratinjau</button><button id="go" hidden>Analisis suara</button><button id="cancel" hidden>Ulangi</button></div>
-<div id="hint">Rekam satu kalimat selama 3–10 detik. Maksimal 60 detik.</div>
+<div id="hint">Ucapkan satu kalimat selama 3–10 detik. Hindari bunyi notifikasi.</div>
 </div>
 """,css="""
 .studio{font:500 15px system-ui;color:#303059;padding:6px 0}
@@ -108,7 +108,7 @@ export default function({parentElement:p,setTriggerValue}){
    release();clearAudio();busy=false;start.hidden=false;start.disabled=false;
    go.hidden=pause.hidden=cancel.hidden=true;go.disabled=false;
    state.textContent='Mikrofon siap';time.textContent='00:00';
-   hint.textContent='Rekam satu kalimat selama 3–10 detik. Maksimal 60 detik.';draw();
+   hint.textContent='Ucapkan satu kalimat selama 3–10 detik. Hindari bunyi notifikasi.';draw();
  }
  function send(){
    if(!blob||!blob.size){reset();state.textContent='Audio kosong. Silakan coba lagi.';return}
@@ -237,5 +237,5 @@ with st.expander("Tentang model"):
 - XLS-R V3 menggunakan layer {', '.join(map(str,cfg['layers']))} dan ambang {cfg['threshold']:.3f}.
 - Pada pengujian proyek, 999 dari 1.000 klip bersih diklasifikasikan dengan benar. Akurasi pada gema 0,5 detik sebesar 95,7%. Angka ini belum mencakup penyaringan ucapan.
 
-Silero VAD memeriksa keberadaan ucapan sebelum klasifikasi. Rekaman yang terlalu pelan dapat terlewat. Model belum diuji pada kloning suara dan mesin TTS lain.""")
+Silero VAD memeriksa sedikitnya 0,8 detik ucapan dalam rentang 1,6 detik. Bunyi impulsif dan nada tunggal disaring. Ucapan yang sangat pendek atau pelan dapat terlewat. Model belum diuji pada kloning suara dan mesin TTS lain.""")
 st.caption("IS794 Deep Learning  ·  Kelompok 1  ·  Universitas Multimedia Nusantara")
