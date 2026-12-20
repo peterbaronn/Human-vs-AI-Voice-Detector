@@ -1,0 +1,26 @@
+{
+  "model_name": "ssl_xlsr (rata-rata layer + augmentasi gema, C=0.003)",
+  "ssl_name": "facebook/wav2vec2-xls-r-300m",
+  "layers": [
+    15,
+    9,
+    11
+  ],
+  "threshold": 0.48075441425918886,
+  "sr": 16000,
+  "seg_sec": 3.0,
+  "trim_top_db": 30,
+  "target_rms_dbfs": -23.0,
+  "digital_silence_amp": 9.1552734375e-05,
+  "digital_silence_sec": 0.05,
+  "mp3_sr": 24000,
+  "mp3_bitrate": "48k",
+  "versions": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.4.6",
+    "librosa": "0.11.0",
+    "transformers": "5.24.1",
+    "torch": "2.14.1+cpu"
+  }
+}
